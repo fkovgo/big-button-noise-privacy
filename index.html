@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-WiDURDCnQ/SKFqa6h9daODppKT/mA2EeZtgaZYJgfQs='; base-uri 'none'; form-action 'none'">
   <title>Политика конфиденциальности — Big Button Noise</title>
   <style>
     * { box-sizing: border-box }
@@ -20,10 +20,95 @@
     time { color: #a4afc2; font-size: .9rem }
     a { color: #afdcd3; text-underline-offset: .2em }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+    nav { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: 1.65rem; font-size: .92rem }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .65rem; border-radius: .65rem; text-decoration: none }
+    nav a:hover { text-decoration: underline }
+    nav a[aria-current] { color: #e4fff7; background: #22423f; font-weight: 600 }
+    article { display: none; scroll-margin-top: 4rem }
+    html:not(.localized) article:target, html:not(.localized) #ru { display: block }
+    html:not(.localized) article:target ~ #ru { display: none }
+    .localized[lang="ru"] #ru, .localized[lang="en"] #en, .localized[lang="fr"] #fr { display: block }
+    @media (max-width: 380px) {
+      main { padding-inline: .85rem }
+      nav a { padding-inline: .5rem }
+    }
   </style>
+  <script>(() => {
+  const preferred = (navigator.languages || [navigator.language])
+    .map(tag => tag.toLowerCase().split('-')[0])
+    .find(lang => ['ru', 'en', 'fr'].includes(lang)) || 'en';
+  function selectLanguage() {
+    const requested = location.hash.slice(1);
+    const lang = ['ru', 'en', 'fr'].includes(requested) ? requested : preferred;
+    document.documentElement.lang = lang;
+    document.documentElement.className = 'localized';
+    document.title = {ru: 'Политика конфиденциальности', en: 'Privacy Policy', fr: 'Politique de confidentialité'}[lang] + ' — Big Button Noise';
+  }
+  selectLanguage();
+  window.addEventListener('hashchange', () => {
+    selectLanguage();
+    window.scrollTo(0, 0);
+  });
+})();</script>
 </head>
 <body>
 <main>
+<article id="en" lang="en">
+  <nav aria-label="Language">
+    <a href="#ru" lang="ru">Русский</a>
+    <a href="#en" lang="en" aria-current="page">English</a>
+    <a href="#fr" lang="fr">Français</a>
+  </nav>
+  <header>
+    <p>Big Button Noise · White noise</p>
+    <h1>Privacy Policy</h1>
+    <time datetime="2026-12-30">December 30, 2026</time>
+  </header>
+  <p>Big Button Noise (app.bigbutton.whitenoise) plays sounds on your device. You can listen offline without creating an account. The app does not use the microphone, display ads, include analytics tools or send the developer information about your listening activity.</p>
+  <h2>Settings</h2>
+  <p>The app stores your selected sounds, custom mixes, volume levels, timer preferences and other settings on your device. Depending on your device settings, Android may include these preferences in a system backup and transfer them to another device. The developer cannot access these backups.</p>
+  <h2>Playback diagnostics</h2>
+  <p>Starting with version 1.0.1, the app keeps a log of up to 32 recent technical events on your device to help diagnose playback issues. Entries include the time of each event and details about playback starts and stops, audio output changes, playback status, errors and recovery attempts. New entries replace the oldest ones when the log is full.</p>
+  <p>The log contains no audio recordings or device identifiers. The app never sends the log off your device and excludes it from backups and settings transfers.</p>
+  <h2>How to delete your data</h2>
+  <p>To remove your settings and the log from your phone, open Android settings, select the White noise app, then choose Storage and Clear data. The labels may vary by device. You can manage system backups separately in Android settings.</p>
+  <h2>External sites</h2>
+  <p>If you choose to support the developer, a separate tap opens Boosty in your browser. Boosty handles sign-in and payment under its own policies. The app does not receive your payment card details or login credentials.</p>
+  <p>GitHub Pages hosts this page. GitHub logs visitors’ IP addresses for security purposes. For details, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+  <h2>Contact the developer</h2>
+  <p>The developer is Big button. If you email <a href="mailto:fkbigbutton@gmail.com">fkbigbutton@gmail.com</a>, the developer receives your email address and the contents of your message to respond to your request. You can use the same address to ask about privacy or request deletion of your correspondence.</p>
+</article>
+<article id="fr" lang="fr">
+  <nav aria-label="Langue">
+    <a href="#ru" lang="ru">Русский</a>
+    <a href="#en" lang="en">English</a>
+    <a href="#fr" lang="fr" aria-current="page">Français</a>
+  </nav>
+  <header>
+    <p>Big Button Noise · Bruit blanc</p>
+    <h1>Politique de confidentialité</h1>
+    <time datetime="2026-12-30">30 décembre 2026</time>
+  </header>
+  <p>Big Button Noise (app.bigbutton.whitenoise) diffuse des sons sur votre appareil. Vous pouvez les écouter sans connexion Internet et sans créer de compte. L’application n’utilise pas le microphone, n’affiche aucune publicité et ne contient aucun outil d’analyse d’audience. Elle ne transmet au développeur aucune information sur vos écoutes.</p>
+  <h2>Réglages</h2>
+  <p>L’application conserve sur votre appareil les sons choisis, vos combinaisons de sons, les niveaux de volume, les réglages du minuteur et vos autres préférences. Selon la configuration de votre appareil, Android peut inclure ces réglages dans une sauvegarde système et les transférer vers un autre appareil. Le développeur n’a pas accès à ces sauvegardes.</p>
+  <h2>Diagnostic de la lecture audio</h2>
+  <p>Depuis la version 1.0.1, l’application conserve sur votre appareil un journal des 32 derniers événements techniques au maximum pour faciliter le diagnostic des problèmes de lecture. Ce journal indique la date et l’heure de chaque événement. Il consigne les démarrages et les arrêts, les changements de sortie audio, l’état de la lecture, les erreurs et les tentatives de reprise. Une fois le journal plein, les nouvelles entrées remplacent les plus anciennes.</p>
+  <p>Le journal ne contient ni enregistrement audio ni identifiant d’appareil. L’application ne le transmet à personne et l’exclut des sauvegardes et du transfert des réglages.</p>
+  <h2>Suppression des données</h2>
+  <p>Pour supprimer vos réglages et le journal de votre téléphone, ouvrez les paramètres Android, sélectionnez l’application « Bruit blanc », puis « Stockage » et « Effacer les données ». Les intitulés peuvent varier selon l’appareil. Les sauvegardes système se gèrent séparément dans les paramètres Android.</p>
+  <h2>Sites externes</h2>
+  <p>Si vous souhaitez soutenir le développeur, un appui supplémentaire ouvre la page Boosty dans votre navigateur. La connexion et le paiement s’effectuent sur Boosty selon les règles de ce service. L’application ne reçoit ni vos coordonnées bancaires ni vos identifiants de connexion.</p>
+  <p>Cette page est hébergée sur GitHub Pages. Pour des raisons de sécurité, GitHub enregistre l’adresse IP des visiteurs. Pour en savoir plus, consultez la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.</p>
+  <h2>Contacter le développeur</h2>
+  <p>Le développeur est Big button. Si vous écrivez à <a href="mailto:fkbigbutton@gmail.com">fkbigbutton@gmail.com</a>, le développeur reçoit votre adresse électronique et le contenu de votre message pour pouvoir vous répondre. Vous pouvez écrire à cette même adresse pour toute question sur la confidentialité ou pour demander la suppression de vos échanges.</p>
+</article>
+<article id="ru" lang="ru">
+  <nav aria-label="Язык">
+    <a href="#ru" lang="ru" aria-current="page">Русский</a>
+    <a href="#en" lang="en">English</a>
+    <a href="#fr" lang="fr">Français</a>
+  </nav>
   <header>
     <p>Big Button Noise · Белый шум</p>
     <h1>Политика конфиденциальности</h1>
@@ -42,6 +127,7 @@
   <p>Эта страница размещена на GitHub Pages. В целях безопасности GitHub регистрирует IP-адрес посетителя. Подробнее в <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">политике конфиденциальности GitHub</a>.</p>
   <h2>Связь с разработчиком</h2>
   <p>Разработчик — Big button. Если вы напишете на <a href="mailto:fkbigbutton@gmail.com">fkbigbutton@gmail.com</a>, разработчик получит адрес отправителя и сведения из письма, чтобы ответить на обращение. По этому же адресу можно задать вопрос о конфиденциальности или попросить удалить переписку.</p>
+</article>
 </main>
 </body>
 </html>
